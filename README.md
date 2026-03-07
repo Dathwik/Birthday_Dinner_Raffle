@@ -1,82 +1,88 @@
-🎉 Birthday Event Entry & Raffle System
+# 🎉 Birthday Event Entry & Raffle System
 
-React + Firebase
+A full-stack **event entry and raffle web application** built with **React and Firebase**, designed using real-world engineering practices including validation, security rules, admin access control, and responsive UI.
 
-A full-stack birthday event entry and raffle web application built with React and Firebase, designed with real-world production practices in mind: validation, security rules, admin-only access, and responsive UI.
+This project was built as a fun but technically serious way to manage a birthday dinner raffle while practicing **production-style full-stack development and deployment**.
 
-This project was built as a fun but technically serious way to manage a birthday dinner draw while learning end-to-end application deployment.
+---
 
-🚀 Live Demo
+## 🚀 Live Demo
 
-🔗 Hosted App: https://semma-bday-7ab86.web.app
+🔗 **Hosted App:**  
+https://semma-bday-7ab86.web.app
 
-🧩 Features
-👤 User Experience
+---
 
-Clean and intuitive entry form
+## 🧩 Features
 
-Strong client-side validation:
+### 👤 User Experience
 
-First & last name validation
+- Clean and intuitive entry form
+- Strong **client-side validation**
+  - First & last name validation
+  - Email **or** Instagram handle validation
+  - US phone number validation
+- **Hard submission cutoff**
+  - Entries automatically close after configured date/time (EST)
+  - UI switches to **“Draw Closed”** state
+- Success confirmation with **auto-redirect**
+- Fully **responsive design** (desktop & mobile)
 
-Email or Instagram handle validation
+---
 
-US phone number validation
+### 🔐 Admin Dashboard
 
-Hard submission cutoff
+Secure admin-only interface for managing the raffle.
 
-Entries automatically close after the configured date & time (EST)
+Features include:
 
-UI switches to “Draw Closed” state
+- Admin login via **Firebase Authentication**
+- Random **winner selection** from valid entries
+- Instant winner display
+- Ability to **re-pick a winner** if needed
 
-Success confirmation with auto-redirect
+---
 
-Fully responsive design (desktop & mobile)
+### 🔒 Security & Data Integrity
 
-🔐 Admin Functionality
+Implemented using **Firestore Security Rules**.
 
-Secure admin-only dashboard
+Key protections:
 
-Random winner selection from valid entries
+- Public users can **only submit entries**
+- Public users **cannot read entries**
+- Only **admins can view entries**
+- Only **admins can select winners**
 
-Winner details displayed instantly
+Admin access is controlled via:
 
-Ability to re-pick a winner if needed
-
-🔒 Security & Data Integrity
-
-Firestore security rules enforce:
-
-Public users can only submit entries
-
-No public access to entries or admin data
-
-Only admins can read entries or select winners
-
-Admin access controlled via Firestore:
-
+```
 /admins/{uid}
+```
 
+Additional safeguards:
 
-Sensitive configuration stored in .env
+- Sensitive configuration stored in **.env**
+- **Draw cutoff enforced in both UI and Firestore rules**
 
-Draw cutoff enforced at both UI and Firestore rules level
+---
 
-🛠 Tech Stack
+## 🛠 Tech Stack
 
-Frontend: React (Vite)
+| Layer | Technology |
+|------|------------|
+| Frontend | React (Vite) |
+| Routing | React Router |
+| Backend | Firebase Firestore |
+| Authentication | Firebase Auth |
+| Hosting | Firebase Hosting |
+| Styling | Custom CSS |
 
-Routing: React Router
+---
 
-Backend / Database: Firebase Firestore
+## 📁 Project Structure
 
-Authentication: Firebase Auth
-
-Hosting: Firebase Hosting
-
-Styling: Custom CSS (desktop-first, mobile-optimized)
-
-📁 Project Structure
+```
 src/
 ├── assets/
 │
@@ -95,101 +101,113 @@ src/
 ├── main.jsx
 ├── App.css
 ├── index.css
+```
 
-🔐 Admin Authorization (How It Works)
+---
 
-Admin logs in using Firebase Authentication
+## 🔐 Admin Authorization (How It Works)
 
-Their Firebase UID is added manually to:
+1. Admin logs in via **Firebase Authentication**
 
+2. Their Firebase UID is added manually to:
+
+```
 /admins/{uid}
+```
 
+3. Firestore security rules enforce:
 
-Firestore rules enforce:
+- Only admins can **read entries**
+- Only admins can **select winners**
+- Public users can **create entries before cutoff**
 
-Only admins can read entries
+---
 
-Only admins can select or update winners
+## 🧪 Running Locally
 
-Public users can only create entries (before cutoff)
+Clone the repository and install dependencies:
 
-🧪 Running Locally
+```bash
 npm install
 npm run dev
+```
 
+Open the development server:
 
-Then open:
-
+```
 http://localhost:5173
+```
 
-🚀 Deployment
+---
+
+## 🚀 Deployment
+
+Build and deploy to Firebase:
+
+```bash
 npm run build
 firebase deploy
-
+```
 
 This deploys:
 
-Updated UI (dist/)
+- Frontend build (`dist/`)
+- Firestore security rules
+- Firestore indexes (if configured)
 
-Firestore security rules
+---
 
-Indexes (if any)
+## 📱 Mobile Responsiveness
 
-📱 Mobile Responsiveness
+The application is optimized for both **desktop and mobile devices**.
 
-Desktop layout preserved exactly
+Mobile improvements include:
 
-Mobile optimizations include:
-
-Safe viewport units (svh)
-
-Adaptive spacing and scaling
-
-Scroll-safe layout
-
-Non-overlapping footer
+- Safe viewport units (`svh`)
+- Adaptive spacing and scaling
+- Scroll-safe layout
+- Non-overlapping footer
 
 Tested on:
 
-Desktop Chrome / Safari
+- Desktop Chrome / Safari
+- Mobile Chrome / Safari
+- Responsive device simulators
 
-Mobile Chrome & Safari
+---
 
-Responsive device simulators
+## 📌 Key Engineering Concepts Demonstrated
 
-📌 What I Learned
+- Firestore **security rule design**
+- **Admin access control** using Firebase Auth
+- Preventing **unauthorized data access**
+- Handling **time-based logic** (entry cutoff)
+- Debugging **Firebase permission issues**
+- Building **responsive UIs without breaking desktop layout**
+- End-to-end **deployment using Firebase Hosting**
 
-Designing Firestore security rules for real-world use
+---
 
-Admin-only access control using Firebase Auth
+## 🧠 Possible Future Improvements
 
-Preventing unwanted data access
+- Email or SMS **winner notifications**
+- **Rate limiting / bot protection**
+- Admin **audit logs**
+- Server-synced **countdown timer**
+- Entry **analytics dashboard**
 
-Handling time-based logic (cutoff enforcement)
+---
 
-Debugging Firebase permission and deployment issues
+## 👨‍💻 Author
 
-Building responsive UIs without breaking desktop layout
+**Dathwik Kollikonda**
 
-End-to-end deployment with Firebase Hosting
+🎓 Master's Student – Computer & Information Sciences  
+💻 Interested in **Full-Stack Development, Cloud Technologies, and Scalable Systems**
 
-🧠 Possible Future Improvements
+🔗 LinkedIn  
+https://www.linkedin.com/in/dathwik-kollikonda-23823b227/
 
-Email or SMS notifications for winners
+---
 
-Rate limiting / bot protection
-
-Admin audit logs
-
-Server-synced countdown timer
-
-Analytics for entry trends
-
-👋 About Me
-
-Built by Dathwik Kollikonda
-🎓 Master’s student in Computer & Information Sciences
-💻 Interested in full-stack development, cloud technologies, and scalable systems
-
-🔗 LinkedIn:
-https://www.linkedin.com/in/dathwik-k-23823b227/
+⭐ If you found this project interesting, feel free to star the repository!
